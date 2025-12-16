@@ -1,0 +1,203 @@
+---
+// Contact Section  
+---
+
+<section id="contact" class="min-h-screen flex items-start py-20 relative z-10">
+  <div class="container mx-auto px-6 w-full">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-[#ff0055] mb-2 mono">
+        <span class="text-gray-500">//</span> contacto
+      </h2>
+      <div class="h-px bg-gradient-to-r from-[#ff0055] to-transparent mb-16"></div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        
+        <!-- Left Column: Contact Info -->
+        <div class="space-y-8">
+          <div>
+            <p class="text-[#ff0055] mono text-sm mb-4">&lt;contact info /&gt;</p>
+            <p class="text-gray-400 mono text-sm leading-relaxed">
+              ¿Tienes una idea? Hablemos y construyamos algo increíble juntos.
+            </p>
+          </div>
+
+          <!-- Contact Links -->
+          <div class="space-y-4">
+            <a 
+              href="mailto:tu-email@ejemplo.com" 
+              class="flex items-center gap-3 text-gray-400 hover:text-[#ff0055] transition-colors mono text-sm group"
+            >
+              <span class="text-[#ff0055] group-hover:text-[#ff3366]">&gt;</span>
+              <span>email:</span>
+              <span class="text-white">tu-email@ejemplo.com</span>
+            </a>
+            
+            <a 
+              href="tel:+1234567890" 
+              class="flex items-center gap-3 text-gray-400 hover:text-[#ff0055] transition-colors mono text-sm group"
+            >
+              <span class="text-[#ff0055] group-hover:text-[#ff3366]">&gt;</span>
+              <span>phone:</span>
+              <span class="text-white">+1 (234) 567-890</span>
+            </a>
+            
+            <div class="flex items-center gap-3 text-gray-400 mono text-sm">
+              <span class="text-[#ff0055]">&gt;</span>
+              <span>location:</span>
+              <span class="text-white">Ciudad, País</span>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div>
+            <p class="text-[#ff0055] mono text-sm mb-4">&lt;social links /&gt;</p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="https://github.com/tu-usuario"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 border border-[#ff0055]/30 text-[#ff0055] mono text-xs hover:bg-[#ff0055]/10 transition-all"
+              >
+                [ GitHub ]
+              </a>
+              <a
+                href="https://linkedin.com/in/tu-usuario"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 border border-[#ff3366]/30 text-[#ff3366] mono text-xs hover:bg-[#ff3366]/10 transition-all"
+              >
+                [ LinkedIn ]
+              </a>
+              <a
+                href="https://twitter.com/tu-usuario"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 border border-gray-600 text-gray-400 mono text-xs hover:bg-gray-800 transition-all"
+              >
+                [ Twitter ]
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div>
+          <p class="text-[#ff0055] mono text-sm mb-6">&lt;send message /&gt;</p>
+          
+          <form id="contact-form" class="space-y-6">
+            <!-- Name -->
+            <div>
+              <label for="name" class="block text-gray-400 mono text-xs mb-2">[ nombre ]</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                class="w-full bg-[#15151f] border-2 border-[#ff0055]/30 px-4 py-3 text-white mono text-sm focus:border-[#ff0055] focus:outline-none transition-colors"
+                placeholder="Tu nombre"
+              />
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-gray-400 mono text-xs mb-2">[ email ]</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full bg-[#15151f] border-2 border-[#ff0055]/30 px-4 py-3 text-white mono text-sm focus:border-[#ff0055] focus:outline-none transition-colors"
+                placeholder="tu@email.com"
+              />
+            </div>
+
+            <!-- Subject -->
+            <div>
+              <label for="subject" class="block text-gray-400 mono text-xs mb-2">[ asunto ]</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                class="w-full bg-[#15151f] border-2 border-[#ff0055]/30 px-4 py-3 text-white mono text-sm focus:border-[#ff0055] focus:outline-none transition-colors"
+                placeholder="¿De qué quieres hablar?"
+              />
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="message" class="block text-gray-400 mono text-xs mb-2">[ mensaje ]</label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows="6"
+                class="w-full bg-[#15151f] border-2 border-[#ff0055]/30 px-4 py-3 text-white mono text-sm focus:border-[#ff0055] focus:outline-none transition-colors resize-none"
+                placeholder="Cuéntame sobre tu proyecto..."
+              ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="w-full px-6 py-3 bg-[#ff0055] text-black mono text-sm font-semibold hover:bg-[#ff3366] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              [ Enviar Mensaje ]
+            </button>
+
+            <!-- Status Message -->
+            <div id="form-status" class="hidden mono text-sm text-center"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const statusDiv = document.getElementById('form-status') as HTMLDivElement;
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const formData = new FormData(form);
+      
+      // Disable button and show loading
+      submitBtn.disabled = true;
+      submitBtn.textContent = '[ Enviando... ]';
+      statusDiv.classList.remove('hidden');
+      statusDiv.classList.remove('text-green-400', 'text-red-400');
+      statusDiv.classList.add('text-gray-400');
+      statusDiv.textContent = '> Enviando mensaje...';
+      
+      try {
+        // Aquí puedes integrar con tu servicio de email (EmailJS, Formspree, etc.)
+        // Por ahora simularemos el envío
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Success
+        statusDiv.classList.remove('text-gray-400');
+        statusDiv.classList.add('text-green-400');
+        statusDiv.textContent = '✓ Mensaje enviado exitosamente';
+        form.reset();
+        
+        setTimeout(() => {
+          statusDiv.classList.add('hidden');
+        }, 5000);
+        
+      } catch (error) {
+        // Error
+        statusDiv.classList.remove('text-gray-400');
+        statusDiv.classList.add('text-red-400');
+        statusDiv.textContent = '✗ Error al enviar. Intenta de nuevo.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '[ Enviar Mensaje ]';
+      }
+    });
+  }
+</script>

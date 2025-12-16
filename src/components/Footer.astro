@@ -1,0 +1,57 @@
+---
+// Footer
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="relative z-10 border-t border-[#ff0055]/10 py-20">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <!-- Brand -->
+      <div class="mono">
+        <span class="text-[#ff0055]">&lt;</span><span class="text-white">EC</span><span class="text-[#ff0055]">/&gt;</span>
+        <span class="text-gray-500 text-sm ml-4">© {currentYear}</span>
+      </div>
+
+      <!-- Links -->
+      <div class="flex gap-6 mono text-sm">
+        <a href="#home" class="text-gray-500 hover:text-[#ff0055] transition-colors">inicio</a>
+        <span class="text-gray-700">|</span>
+        <a href="#about" class="text-gray-500 hover:text-[#ff0055] transition-colors">sobre_mí</a>
+        <span class="text-gray-700">|</span>
+        <a href="#projects" class="text-gray-500 hover:text-[#ff0055] transition-colors">proyectos</a>
+        <span class="text-gray-700">|</span>
+        <a href="#contact" class="text-gray-500 hover:text-[#ff0055] transition-colors">contacto</a>
+      </div>
+
+      <!-- Tech -->
+      <div class="mono text-xs text-gray-500">
+        Built with <span class="text-[#ff0055]">Astro</span> & <span class="text-[#ff3366]">Tailwind</span>
+      </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button
+      id="back-to-top"
+      class="fixed bottom-8 right-8 p-3 bg-[#15151f] border border-[#ff0055] text-[#ff0055] hover:bg-[#ff0055]/10 transition-all opacity-0 pointer-events-none mono text-xs"
+      aria-label="Back to top"
+    >
+      [ ↑ ]
+    </button>
+  </div>
+</footer>
+
+<script>
+  const backToTopButton = document.getElementById('back-to-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopButton?.classList.remove('opacity-0', 'pointer-events-none');
+    } else {
+      backToTopButton?.classList.add('opacity-0', 'pointer-events-none');
+    }
+  });
+
+  backToTopButton?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

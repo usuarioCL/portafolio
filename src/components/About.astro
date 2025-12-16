@@ -1,0 +1,204 @@
+---
+// About Section
+const stats = [
+  { label: 'Años Experiencia', value: '3+' },
+  { label: 'Proyectos', value: '20+' },
+  { label: 'Tecnologías', value: '15+' },
+];
+---
+
+<section id="about" class="min-h-screen flex items-center py-20 relative z-10">
+  <div class="container mx-auto px-6 w-full">
+    <div class="max-w-6xl mx-auto">
+      
+      <h2 class="text-3xl md:text-4xl font-bold text-[#ff0055] mb-2 mono">
+        <span class="text-gray-500">//</span> sobre_mí
+      </h2>
+      <div class="h-px bg-gradient-to-r from-[#ff0055] to-transparent mb-16"></div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        
+        <!-- Left Column: Info -->
+        <div class="space-y-6">
+          <!-- Description -->
+          <div class="space-y-4 text-gray-400 mono text-sm md:text-base">
+            <p><span class="text-[#ff0055]">&gt;</span> Desarrollador Full Stack con más de 3 años de experiencia.</p>
+            <p><span class="text-[#ff0055]">&gt;</span> Especializado en JavaScript, React y Node.js.</p>
+            <p><span class="text-[#ff0055]">&gt;</span> Transformando ideas complejas en soluciones digitales eficientes.</p>
+            <p><span class="text-[#ff0055]">&gt;</span> Código limpio, optimizado y mantenible.</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6">
+            {stats.map((stat) => (
+              <div class="border-2 border-[#ff0055]/30 p-4 hover:border-[#ff0055] transition-all">
+                <div class="text-2xl md:text-3xl font-bold text-[#ff0055] mono mb-1">{stat.value}</div>
+                <div class="text-xs text-gray-500 mono">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Skills Section -->
+          <div class="space-y-4 pt-6">
+            <p class="text-[#ff0055] mono text-sm">&lt;tech stack /&gt;</p>
+            
+            <!-- Frontend -->
+            <div class="space-y-2">
+              <p class="text-gray-400 mono text-xs">[ Frontend ]</p>
+              <div class="flex flex-wrap gap-2">
+                {['React', 'TypeScript', 'Tailwind CSS', 'Astro', 'HTML5', 'CSS3'].map((tech) => (
+                  <span class="px-3 py-1 border border-[#ff0055]/30 text-gray-400 mono text-xs hover:bg-[#ff0055]/10 hover:border-[#ff0055] transition-all">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="space-y-2">
+              <p class="text-gray-400 mono text-xs">[ Backend ]</p>
+              <div class="flex flex-wrap gap-2">
+                {['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Docker'].map((tech) => (
+                  <span class="px-3 py-1 border border-[#ff0055]/30 text-gray-400 mono text-xs hover:bg-[#ff0055]/10 hover:border-[#ff0055] transition-all">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="space-y-2">
+              <p class="text-gray-400 mono text-xs">[ Tools & Others ]</p>
+              <div class="flex flex-wrap gap-2">
+                {['Git', 'GitHub', 'VS Code', 'Linux', 'AWS'].map((tech) => (
+                  <span class="px-3 py-1 border border-[#ff0055]/30 text-gray-400 mono text-xs hover:bg-[#ff0055]/10 hover:border-[#ff0055] transition-all">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Tech Cloud -->
+        <div class="flex items-center justify-center min-h-[500px] lg:sticky lg:top-32">
+          <div class="relative flex items-center justify-center">
+            <div class="relative flex items-center justify-center">
+              <div id="tagcloud-container" class="hidden lg:block"></div>
+              <div id="tagcloud-container-mobile" class="lg:hidden"></div>
+            </div>
+          </div>
+        </div>
+      
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  #tagcloud-container,
+  #tagcloud-container-mobile {
+    width: 400px;
+    height: 400px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: bold;
+    position: relative;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  @media (max-width: 1023px) {
+    #tagcloud-container-mobile {
+      width: 300px;
+      height: 300px;
+    }
+  }
+</style>
+
+<script>
+  import TagCloud from 'TagCloud';
+
+  const container = '#tagcloud-container';
+  
+  const techs = [
+    'JavaScript', 'TypeScript', 'React', 'Node.js',
+    'Python', 'Docker', 'PostgreSQL', 'MongoDB',
+    'Git', 'Tailwind', 'HTML5', 'CSS3'
+  ];
+
+  const options = {
+    radius: 200,
+    maxSpeed: 'normal',
+    initSpeed: 'normal',
+    direction: 135,
+    keep: true,
+    useContainerInlineStyles: false,
+    useItemInlineStyles: true,
+    itemClass: 'tagcloud-item',
+  };
+
+  // Inicializar TagCloud cuando el DOM esté listo
+  if (typeof window !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+      // Inicializar para desktop
+      const desktopContainer = document.getElementById('tagcloud-container');
+      if (desktopContainer) {
+        (TagCloud as any)(container, techs, options);
+      }
+      
+      // Inicializar para mobile
+      const mobileContainer = document.getElementById('tagcloud-container-mobile');
+      if (mobileContainer) {
+        (TagCloud as any)('#tagcloud-container-mobile', techs, { ...options, radius: 150 });
+      }
+      
+      // Aplicar estilos y agregar iconos
+      setTimeout(() => {
+        const items = document.querySelectorAll('.tagcloud-item');
+        const iconMap: { [key: string]: string } = {
+          'JavaScript': 'devicon-javascript-plain',
+          'TypeScript': 'devicon-typescript-plain',
+          'React': 'devicon-react-original',
+          'Node.js': 'devicon-nodejs-plain',
+          'Python': 'devicon-python-plain',
+          'Docker': 'devicon-docker-plain',
+          'PostgreSQL': 'devicon-postgresql-plain',
+          'MongoDB': 'devicon-mongodb-plain',
+          'Git': 'devicon-git-plain',
+          'Tailwind': 'devicon-tailwindcss-plain',
+          'HTML5': 'devicon-html5-plain',
+          'CSS3': 'devicon-css3-plain'
+        };
+        
+        items.forEach((item) => {
+          const text = item.textContent || '';
+          const iconClass = iconMap[text];
+          
+          if (iconClass) {
+            // Reemplazar texto con icono
+            item.innerHTML = `<i class="${iconClass}"></i>`;
+          }
+          
+          (item as HTMLElement).style.color = '#ff0055';
+          (item as HTMLElement).style.fontSize = '56px';
+          (item as HTMLElement).style.cursor = 'pointer';
+          (item as HTMLElement).style.transition = 'all 0.3s ease';
+          (item as HTMLElement).style.opacity = '0.7';
+          
+          item.addEventListener('mouseenter', () => {
+            (item as HTMLElement).style.color = '#ff3366';
+            (item as HTMLElement).style.opacity = '1';
+            (item as HTMLElement).style.transform = 'scale(1.5)';
+          });
+          
+          item.addEventListener('mouseleave', () => {
+            (item as HTMLElement).style.color = '#ff0055';
+            (item as HTMLElement).style.opacity = '0.7';
+            (item as HTMLElement).style.transform = 'scale(1)';
+          });
+        });
+      }, 100);
+    });
+  }
+</script>

@@ -1,0 +1,74 @@
+---
+// Header con navegación minimalista
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-sm border-b border-[#ff0055]/10">
+  <nav class="container mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <a href="#home" class="mono text-xl font-bold text-[#ff0055] hover:text-[#ff3366] transition-colors">
+        <span class="text-white">&lt;</span>EC<span class="text-white">/&gt;</span>
+      </a>
+      
+      <ul class="hidden md:flex items-center space-x-1">
+        <li><a href="#home" class="nav-link"><span class="text-[#ff0055]">//</span> inicio</a></li>
+        <li><a href="#about" class="nav-link"><span class="text-[#ff0055]">//</span> sobre_mí</a></li>
+        <li><a href="#projects" class="nav-link"><span class="text-[#ff0055]">//</span> proyectos</a></li>
+        <li><a href="#contact" class="nav-link"><span class="text-[#ff0055]">//</span> contacto</a></li>
+      </ul>
+
+      <button
+        id="mobile-menu-button"
+        class="md:hidden px-3 py-1 border border-[#ff0055] text-[#ff0055] mono text-sm hover:bg-[#ff0055]/10"
+        aria-label="Toggle menu"
+      >
+        [ menu ]
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t border-[#ff0055]/10 mt-4">
+      <ul class="space-y-2">
+        <li><a href="#home" class="block py-2 nav-link"><span class="text-[#ff0055]">//</span> inicio</a></li>
+        <li><a href="#about" class="block py-2 nav-link"><span class="text-[#ff0055]">//</span> sobre_mí</a></li>
+        <li><a href="#projects" class="block py-2 nav-link"><span class="text-[#ff0055]">//</span> proyectos</a></li>
+        <li><a href="#contact" class="block py-2 nav-link"><span class="text-[#ff0055]">//</span> contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-link {
+    font-family: 'JetBrains Mono', monospace;
+    @apply px-4 py-2 text-sm text-gray-400 hover:text-[#ff0055] transition-colors;
+  }
+</style>
+
+<script>
+  // Mobile menu toggle
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  mobileMenuButton?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  // Close mobile menu when clicking a link
+  const mobileLinks = mobileMenu?.querySelectorAll('a');
+  mobileLinks?.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute('href') || '');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>

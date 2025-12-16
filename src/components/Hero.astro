@@ -1,0 +1,101 @@
+---
+// Hero Section - Terminal style
+---
+
+<section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
+  <div class="container mx-auto px-6 py-20 relative z-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-4">
+        
+        <!-- Foto asimétrica con etiqueta -->
+        <div class="relative lg:order-2">
+          <div class="relative">
+            <!-- Etiqueta DEV -->
+            <div class="absolute -top-4 -left-4 z-10 bg-[#ff0055] px-4 py-2 rounded mono font-bold text-sm flex items-center gap-2 shadow-lg">
+              <span class="text-black">&lt;/&gt;</span>
+              <span class="text-black">DEV</span>
+            </div>
+            
+            <!-- Foto con forma asimétrica -->
+            <div class="relative w-72 h-80 lg:w-80 lg:h-96 overflow-hidden group" style="clip-path: polygon(0 10%, 85% 0, 100% 90%, 15% 100%);">
+              <img 
+                src="/img/edcl.JPG" 
+                alt="Eduardo Carrión" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+              <div class="absolute inset-0 bg-gradient-to-br from-[#ff0055]/20 via-transparent to-[#ff3366]/20"></div>
+            </div>
+            
+            <!-- Borde decorativo -->
+            <div class="absolute inset-0 border-2 border-[#ff0055] pointer-events-none" style="clip-path: polygon(0 10%, 85% 0, 100% 90%, 15% 100%);"></div>
+            
+            <!-- Líneas decorativas -->
+            <div class="absolute -bottom-6 -right-6 w-24 h-24 border-2 border-[#ff0055]/30"></div>
+            <div class="absolute -top-6 -left-6 w-16 h-16 border-2 border-[#ff3366]/30"></div>
+          </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="flex-1 space-y-6 lg:order-1">
+          <div>
+            <p class="text-[#ff0055] mono text-sm mb-2">&lt;hello world /&gt;</p>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-2 mono">
+              Eduardo <span class="text-[#ff0055]">Carrión</span>
+            </h1>
+            <p class="text-2xl md:text-3xl text-[#ff3366] mono">Desarrollador Full Stack</p>
+          </div>
+
+          <div class="space-y-3 text-gray-400 mono text-sm md:text-base">
+            <p><span class="text-[#ff0055]">&gt;</span> Transformando ideas en código.</p>
+            <p><span class="text-[#ff0055]">&gt;</span> Construyendo el futuro, una línea a la vez.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-6">
+            <a
+              href="#contact"
+              class="px-6 py-3 bg-[#ff0055] text-black mono text-sm font-semibold hover:bg-[#ff3366] transition-all"
+            >
+              [ Contactar ]
+            </a>
+            <a
+              href="/cv-eduardo-carrion.pdf"
+              download
+              class="px-6 py-3 border-2 border-[#ff0055] text-[#ff0055] mono text-sm font-semibold hover:bg-[#ff0055]/10 transition-all"
+            >
+              [ Descargar CV ]
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Social Links -->
+      <div class="flex gap-4 mt-8">
+        <a
+          href="https://github.com/tu-usuario"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gray-500 hover:text-[#ff0055] transition-colors mono text-sm"
+        >
+          [ github ]
+        </a>
+        <span class="text-gray-700">|</span>
+        <a
+          href="https://linkedin.com/in/tu-usuario"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gray-500 hover:text-[#ff3366] transition-colors mono text-sm"
+        >
+          [ linkedin ]
+        </a>
+        <span class="text-gray-700">|</span>
+        <a
+          href="mailto:tu-email@ejemplo.com"
+          class="text-gray-500 hover:text-[#ff6600] transition-colors mono text-sm"
+        >
+          [ email ]
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
